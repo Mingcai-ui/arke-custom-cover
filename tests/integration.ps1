@@ -12,10 +12,16 @@ function Test-Decision([string]$Response, [string]$Expected) {
         if ($args[1] -eq 'repos/Koimsurai/Arke/commits/v1') { return $sha }
         throw "Unexpected request $args"
     }
+    function pwsh {
+        $previous = $args[[array]::IndexOf($args, '-LastSuccessKey')+1]
+        $inputHash = $args[[array]::IndexOf($args, '-PatchSha256')+1]
+        if ($inputHash -ne $hash) { throw 'Unexpected patch hash' }
+        @{sha=$sha;tag='v1';key=$key;shouldBuild=($previous -ne $key)} | ConvertTo-Json -Compress
+    }
     $results = & "$root/scripts/resolve-build.ps1"
     if ("build=$Expected" -notin $results -or "key=$key" -notin $results) { throw "Bad decision $results" }
 }
-if (!(Test-Path "$root/scripts/check-upstream.ps1")) {
+& {
     $release = @{draft=$false;tag_name="cover-$key";assets=@(@{name='arke.exe'},@{name='SHA256SUMS.txt'})}
     Test-Decision '[]' true
     Test-Decision (ConvertTo-Json -InputObject @($release) -Depth 5) false

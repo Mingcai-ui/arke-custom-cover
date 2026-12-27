@@ -20,7 +20,7 @@ Windows 作业只读仓库，按确切提交检出源码。先对干净工作树
 
 ## 维护
 
-- 版本检查与补丁应用的入口为 scripts/resolve-build.ps1 和 scripts/prepare-source.ps1。可分别接入经审核的 check-upstream.ps1 和 apply-cover.ps1，保留入口的 SHA、工作树和补丁检查。
+- 版本检查与补丁应用的入口为 scripts/resolve-build.ps1 和 scripts/prepare-source.ps1。分别调用 check-upstream.ps1 和 apply-cover.ps1，保留入口的 SHA、工作树和补丁检查。
 - 若补丁与上游冲突，请在独立源码副本里适配并重新导出 patches/custom-cover.patch。提交前核对补丁内容，不能跳过失败的文件。
 - 本地测试使用 PowerShell 7 运行 `pwsh -NoProfile -File tests/integration.ps1`。可附加 `-PatchedCheckout` 指向已应用并暂存补丁的独立测试仓库，以检查重复应用保护。
 - 需要暂停时，在 Actions 中选择此工作流并使用 Disable workflow。此前的私有发布可继续下载。
