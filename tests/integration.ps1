@@ -1,0 +1,38 @@
+# Offline tests for the orchestration layer. No GitHub writes or Rust installation.
+param([string]$PatchedCheckout)
+$ErrorActionPreference = 'Stop'
+$root = Split-Path $PSScriptRoot
+$hash = (Get-FileHash "$root/patches/custom-cover.patch").Hash.ToLowerInvariant()
+$sha = 'a' * 40
+$key = "$sha-$hash"
+function Test-Decision([string]$Response, [string]$Expected) {
+    function gh {
+        if ($args[1] -like 'repos/*/releases?per_page=*') { return $Response }
+        if ($args[1] -eq 'repos/Koimsurai/Arke/releases/latest') { return 'v1' }
+        if ($args[1] -eq 'repos/Koimsurai/Arke/commits/v1') { return $sha }
+        throw "Unexpected request $args"
+    }
+    $results = & "$root/scripts/resolve-build.ps1"
+    if ("build=$Expected" -notin $results -or "key=$key" -notin $results) { throw "Bad decision $results" }
+}
+if (!(Test-Path "$root/scripts/check-upstream.ps1")) {
+    $release = @{draft=$false;tag_name="cover-$key";assets=@(@{name='arke.exe'},@{name='SHA256SUMS.txt'})}
+    Test-Decision '[]' true
+    Test-Decision (ConvertTo-Json -InputObject @($release) -Depth 5) false
+    $release.draft = $true
+    Test-Decision (ConvertTo-Json -InputObject @($release) -Depth 5) true
+    $release.draft = $false
+    $release.assets = @(@{name='arke.exe'})
+    Test-Decision (ConvertTo-Json -InputObject @($release) -Depth 5) true
+    Write-Host 'PASS first run, skip, draft and missing checksum'
+}
+if ($PatchedCheckout) {
+    $head = git -C $PatchedCheckout rev-parse HEAD
+    $before = git -C $PatchedCheckout write-tree
+    if ((git -C $PatchedCheckout rev-parse 'HEAD^{tree}') -eq $before) { throw 'Expected previously patched checkout' }
+    $caught = $false
+    try { & "$root/scripts/prepare-source.ps1" -SourceDir $PatchedCheckout -Key "$head-$hash" }
+    catch { if ($_ -notmatch 'Wrong or dirty checkout') { throw }; $caught = $true }
+    if (!$caught -or $before -ne (git -C $PatchedCheckout write-tree)) { throw 'Reapplication guard failed' }
+    Write-Host 'PASS duplicate application rejected without index changes'
+}

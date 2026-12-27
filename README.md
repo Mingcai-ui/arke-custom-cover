@@ -1,0 +1,26 @@
+# 自定义视频封面 · 个人 Windows 构建
+
+基于 [Arke](https://github.com/Koimsurai/Arke) 的非官方修改版，仅供仓库所有者个人使用。上游版权为 Copyright (C) 2026 Koimsurai。参见上游 [LICENSE](https://github.com/Koimsurai/Arke/blob/main/LICENSE) 和 [NOTICE](https://github.com/Koimsurai/Arke/blob/main/NOTICE)。
+
+## 下载和核验
+
+打开 [私有 Releases](https://github.com/Mingcai-ui/arke-custom-cover/releases)，从同一条记录下载 arke.exe 和 SHA256SUMS.txt。不要在官方安装目录里直接替换文件。将两个文件放入独立目录，在该目录的 PowerShell 中执行以下检查。
+
+```powershell
+if ((Get-FileHash .\arke.exe).Hash -ne ((Get-Content .\SHA256SUMS.txt -Raw) -split '\s+')[0]) { throw '文件校验失败' }
+```
+
+此构建未签名。哈希只用于核对文件内容。自动化不修改本机安装，不启动程序。退出其他 Arke 实例后再手动试用，检查选帧、刷新后显示、重启后保留和恢复默认封面。
+
+## 运行方式
+
+在 [Actions](https://github.com/Mingcai-ui/arke-custom-cover/actions/workflows/cover.yml) 手动选择 Run workflow。每日检查启用后运行时间以 cover.yml 中的 UTC 定时表达式为准。检查阶段读取上游最新正式版对应的提交及当前补丁 SHA256。两者均与最近一次完整发布一致时跳过 Windows 任务。工作流或脚本本身的改动不会触发同版本重编。
+
+Windows 作业只读仓库，按确切提交检出源码。先对干净工作树应用补丁，再运行 arke-core 的 covers 测试和 x64 Release 编译。使用上游 rust-toolchain.toml 和 Cargo.lock，不需要本机安装 Rust。发布作业单独取得写权限，不执行下载的程序。失败时从 Actions 查看对应步骤，不会覆盖此前发布。Windows 构建可能消耗 GitHub Actions 额度。
+
+## 维护
+
+- 版本检查与补丁应用的入口为 scripts/resolve-build.ps1 和 scripts/prepare-source.ps1。可分别接入经审核的 check-upstream.ps1 和 apply-cover.ps1，保留入口的 SHA、工作树和补丁检查。
+- 若补丁与上游冲突，请在独立源码副本里适配并重新导出 patches/custom-cover.patch。提交前核对补丁内容，不能跳过失败的文件。
+- 本地测试使用 PowerShell 7 运行 `pwsh -NoProfile -File tests/integration.ps1`。可附加 `-PatchedCheckout` 指向已应用并暂存补丁的独立测试仓库，以检查重复应用保护。
+- 需要暂停时，在 Actions 中选择此工作流并使用 Disable workflow。此前的私有发布可继续下载。
