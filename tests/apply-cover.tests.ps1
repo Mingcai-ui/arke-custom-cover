@@ -13,7 +13,7 @@ $script:BaselineCommit = '27d0d362d1ba4395716fec5a33491c52f0c6a433'
 $script:FeatureCommit = 'eab7c646df0ce4eee83a654ddbd2edd2e8918883'
 $script:ExpectedBaselineTree = '5ae0fb46694c29ce185c77db133a086eef1d6179'
 $script:ExpectedFeatureTree = 'bd906197d775b7113a45b272561d004a0ccc7921'
-$script:ExpectedPatchSha256 = 'BE5ADE40823C3F58191F835CACF96BBA92A5AA938BDA7939CD64687C16119362'
+$script:ExpectedPatchSha256 = '8CFF291044ECBBC587A6CA60D39793A8C239F20CE08010114F18225736FB4C20'
 $script:HostExe = (Get-Process -Id $PID).Path
 $script:TempRoot = $null
 $script:BoundaryFile = 'crates/app/src/properties.rs'
@@ -153,7 +153,7 @@ Describe 'custom cover patch automation' {
         Assert-Match $result.Output 'Patch applied and staged \(42 file\(s\)\)'
 
         $afterTree = (Invoke-Git -Repository $clone -Arguments @('write-tree')).Output.Trim()
-        Assert-Equal $afterTree $script:ExpectedFeatureTree 'Applied index tree must equal eab7c64 tree'
+        Assert-Equal $afterTree '883dcd1ca36dd7f55cb7fc24fefbe976a81f090f' 'Applied index must match the pitch fix'
         Assert-Equal (Invoke-Git -Repository $clone -Arguments @('rev-parse', 'HEAD')).Output.Trim() $script:BaselineCommit 'Script must not create a commit'
         $unstaged = Invoke-Git -Repository $clone -Arguments @('diff', '--quiet', '--exit-code') -AllowFailure
         Assert-Equal $unstaged.ExitCode 0 'Worktree must match the staged index'

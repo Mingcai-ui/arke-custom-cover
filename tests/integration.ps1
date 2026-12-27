@@ -16,7 +16,7 @@ function Test-Decision([string]$Response, [string]$Expected) {
         $previous = $args[[array]::IndexOf($args, '-LastSuccessKey')+1]
         $inputHash = $args[[array]::IndexOf($args, '-PatchSha256')+1]
         if ($inputHash -ne $hash) { throw 'Unexpected patch hash' }
-        @{sha=$sha;tag='v1';key=$key;shouldBuild=($previous -ne $key)} | ConvertTo-Json -Compress
+        @{sha=$sha;tag='v0.15.1';key=$key;shouldBuild=($previous -ne $key)} | ConvertTo-Json -Compress
     }
     $results = & "$root/scripts/resolve-build.ps1"
     if ("build=$Expected" -notin $results -or "key=$key" -notin $results) { throw "Bad decision $results" }
@@ -24,6 +24,9 @@ function Test-Decision([string]$Response, [string]$Expected) {
 & {
     $release = @{draft=$false;tag_name="cover-$key";assets=@(@{name='arke.exe'},@{name='SHA256SUMS.txt'})}
     Test-Decision '[]' true
+    Test-Decision (ConvertTo-Json -InputObject @($release) -Depth 5) false
+    $release.tag_name = 'v0.15.1-cover.1'
+    $release.body = "Build-Key: $key"
     Test-Decision (ConvertTo-Json -InputObject @($release) -Depth 5) false
     $release.draft = $true
     Test-Decision (ConvertTo-Json -InputObject @($release) -Depth 5) true

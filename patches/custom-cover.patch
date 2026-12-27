@@ -2783,7 +2783,7 @@ index bb6d4158aafc7a6a8c65a15cd3f847c5121208f0..d06da95f279185ce2f1d981c4d2c0770
      // Only what the file itself says is kept: a size, or that its header isn't one this reads. A
      // read that failed (a file another program holds or an antivirus scan is going over, a share
 diff --git a/crates/core/src/thumb_cache.rs b/crates/core/src/thumb_cache.rs
-index 4e6a03048320228be6d8e166f720c5cfac1a7461..565463a51c524122eca994c8bf716057d4296392 100644
+index 4e6a03048320228be6d8e166f720c5cfac1a7461..6a9d7502927cfdf286d7d1ed650db45ebd5b6ba3 100644
 --- a/crates/core/src/thumb_cache.rs
 +++ b/crates/core/src/thumb_cache.rs
 @@ -73,6 +73,8 @@ pub struct ThumbKey {
@@ -2801,7 +2801,7 @@ index 4e6a03048320228be6d8e166f720c5cfac1a7461..565463a51c524122eca994c8bf716057
          out.extend_from_slice(&self.px.to_le_bytes());
 +        // Omitted for default thumbnails, so their existing cache records stay valid.
 +        if let Some(cover_ms) = self.cover_ms {
-+            out.push(1);
++            out.push(2); // Ignore stale frames decoded with the pre-sample pitch.
 +            out.extend_from_slice(&cover_ms.to_le_bytes());
 +        }
          out
@@ -2970,10 +2970,10 @@ index eb2746deb4e5a893815f6eb58ea32c90b8ce3202..89c97e37df13b45f36120bcadb17e531
  pub mod virtual_drop;
 diff --git a/crates/platform/src/windows/video_frame.rs b/crates/platform/src/windows/video_frame.rs
 new file mode 100644
-index 0000000000000000000000000000000000000000..3274427df109409d1b4a3bc1c55067b44c70401f
+index 0000000000000000000000000000000000000000..6a4d25674da02640812bfbb3901389c89a6c2e08
 --- /dev/null
 +++ b/crates/platform/src/windows/video_frame.rs
-@@ -0,0 +1,367 @@
+@@ -0,0 +1,408 @@
 +// Copyright (C) 2026 Koimsurai
 +// SPDX-License-Identifier: AGPL-3.0-only
 +// Additional terms under section 7 of the license: see NOTICE.
@@ -3143,12 +3143,6 @@ index 0000000000000000000000000000000000000000..3274427df109409d1b4a3bc1c55067b4
 +    if width == 0 || height == 0 {
 +        return Err("the decoded video has an empty frame size".to_owned());
 +    }
-+    // SAFETY: the stride GUID is a constant.
-+    let stride = match unsafe { current.GetUINT32(&MF_MT_DEFAULT_STRIDE) } {
-+        Ok(bits) if bits != 0 => bits.cast_signed(),
-+        _ => i32::try_from(width.saturating_mul(4)).unwrap_or(i32::MAX),
-+    };
-+
 +    let target_100ns = i64::try_from(time_ms.saturating_mul(10_000)).unwrap_or(i64::MAX);
 +    let position = PROPVARIANT::from(target_100ns);
 +    let format = GUID::default();
@@ -3159,11 +3153,40 @@ index 0000000000000000000000000000000000000000..3274427df109409d1b4a3bc1c55067b4
 +        .map_err(|e| format!("the video could not seek to {time_ms} ms: {e}"))?;
 +
 +    let sample = read_at_or_after(&reader, target_100ns, time_ms)?;
++    // The decoder can negotiate padded storage on the first ReadSample. Keep the
++    // original visible dimensions, but take the row pitch from the decoded type.
++    // SAFETY: the reader and first video stream are still live.
++    let decoded = unsafe { reader.GetCurrentMediaType(FIRST_VIDEO_STREAM) }
++        .map_err(|e| format!("cannot read the decoded media type: {e}"))?;
++    // SAFETY: the GUIDs are constants for the current media type.
++    let storage = unsafe { decoded.GetUINT64(&MF_MT_FRAME_SIZE) }
++        .map_err(|e| format!("cannot read the decoded dimensions: {e}"))?;
++    let storage_width = (storage >> 32) as u32;
++    let storage_height = storage as u32;
++    if storage_width < width || storage_height < height {
++        return Err("decoded frame is smaller than its visible region".to_owned());
++    }
++    // SAFETY: the stride GUID is a constant.
++    let stride = unsafe { decoded.GetUINT32(&MF_MT_DEFAULT_STRIDE) }
++        .ok()
++        .filter(|bits| *bits != 0)
++        .map(u32::cast_signed)
++        .or_else(|| i32::try_from(storage_width.checked_mul(4)?).ok())
++        .ok_or_else(|| "invalid decoded frame pitch".to_owned())?;
 +    // SAFETY: `sample` owns its media buffer.
 +    let buffer = unsafe { sample.ConvertToContiguousBuffer() }
 +        .map_err(|e| format!("the decoded frame could not become contiguous: {e}"))?;
 +    let locked = Locked::lock(&buffer)?;
-+    rgb32_to_rgba(width, height, stride, locked.bytes(), max_side)
++    let bytes = locked.bytes();
++    let bytes = if stride < 0 && storage_height > height {
++        let skip = (stride.unsigned_abs() as usize)
++            .checked_mul((storage_height - height) as usize)
++            .ok_or_else(|| "invalid bottom-up frame padding".to_owned())?;
++        bytes.get(skip..).ok_or_else(|| "short bottom-up frame".to_owned())?
++    } else {
++        bytes
++    };
++    rgb32_to_rgba(width, height, stride, bytes, max_side)
 +}
 +
 +/// Reads samples until one is at or after `target_100ns`, because seeking lands on an earlier
@@ -3316,6 +3339,24 @@ index 0000000000000000000000000000000000000000..3274427df109409d1b4a3bc1c55067b4
 +        assert_eq!(px(&thumb, 1, 0), [255, 255, 255, 255]);
 +        assert_eq!(px(&thumb, 0, 1), [0, 0, 255, 255]);
 +        assert_eq!(px(&thumb, 1, 1), [255, 0, 0, 255]);
++    }
++
++    #[test]
++    fn padded_video_rows_keep_the_visible_width() {
++        for (width, height, pitch) in [(404_u32, 720_u32, 1664_i32), (852, 480, 3456)] {
++            let mut bytes = vec![0xff; pitch as usize * height as usize];
++            for (y, row) in bytes.chunks_exact_mut(pitch as usize).enumerate() {
++                row[..width as usize * 4].fill((y % 251) as u8);
++            }
++            let thumb = rgb32_to_rgba(width, height, pitch, &bytes, 1024).expect("padded frame");
++            assert_eq!((thumb.width, thumb.height), (width, height));
++            for y in 0..height as usize {
++                let value = (y % 251) as u8;
++                for x in [0, width as usize - 1] {
++                    assert_eq!(px(&thumb, x, y), [value, value, value, 255]);
++                }
++            }
++        }
 +    }
 +
 +    /// A negative stride starts with the bottom row and steps upwards.

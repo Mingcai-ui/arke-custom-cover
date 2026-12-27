@@ -13,6 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
+      version: ${{ steps.version.outputs.version }}
       sha: ${{ steps.version.outputs.sha }}
       key: ${{ steps.version.outputs.key }}
       build: ${{ steps.version.outputs.build }}
@@ -50,7 +51,12 @@ jobs:
       - name: Test custom cover records
         working-directory: upstream
         run: cargo test --locked -p arke-core --test covers
+      - name: Test padded rows, orientation and scaling
+        working-directory: upstream
+        run: cargo test --locked -p arke-platform --lib video_frame::tests
       - name: Compile Windows x64 release
+        env:
+          ARKE_VERSION: ${{ needs.check.outputs.version }}
         working-directory: upstream
         shell: pwsh
         run: |
@@ -81,8 +87,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           BUILD_KEY: ${{ needs.check.outputs.key }}
+          VERSION: ${{ needs.check.outputs.version }}
           SOURCE_SHA: ${{ needs.check.outputs.sha }}
         run: |
           test -s arke.exe
           sha256sum arke.exe > SHA256SUMS.txt
-          gh release create "cover-$BUILD_KEY" arke.exe SHA256SUMS.txt --target "$GITHUB_SHA" --title "Arke custom covers · ${SOURCE_SHA:0:8} · x64" --notes "Personal unsigned build. Upstream https://github.com/Koimsurai/Arke/commit/$SOURCE_SHA. Patch and workflow in $GITHUB_SHA."
+          printf 'Personal unsigned build based on Arke.\nUpstream https://github.com/Koimsurai/Arke/commit/%s\nWorkflow %s\nBuild-Key: %s\n' "$SOURCE_SHA" "$GITHUB_SHA" "$BUILD_KEY" > notes.txt
+          gh release create "v$VERSION" arke.exe SHA256SUMS.txt --target "$GITHUB_SHA" --title "v$VERSION · Windows x64" --notes-file notes.txt
