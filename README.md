@@ -14,7 +14,7 @@ if ((Get-FileHash .\arke.exe).Hash -ne ((Get-Content .\SHA256SUMS.txt -Raw) -spl
 
 ## 运行方式
 
-在 [Actions](https://github.com/Mingcai-ui/arke-custom-cover/actions/workflows/cover.yml) 手动选择 Run workflow。每日检查启用后运行时间以 cover.yml 中的 UTC 定时表达式为准。检查阶段读取上游最新正式版对应的提交及当前补丁 SHA256。两者均与最近一次完整发布一致时跳过 Windows 任务。工作流或脚本本身的改动不会触发同版本重编。
+在 [Actions](https://github.com/Mingcai-ui/arke-custom-cover/actions/workflows/cover.yml) 手动选择 Run workflow。每天北京时间 09:23 计划检查一次，GitHub 可能延迟调度。检查阶段读取上游最新正式版对应的提交及当前补丁 SHA256。两者均与最近一次完整发布一致时跳过 Windows 任务。工作流或脚本本身的改动不会触发同版本重编。
 
 Windows 作业只读仓库，按确切提交检出源码。先对干净工作树应用补丁，再运行 arke-core 的 covers 测试和 x64 Release 编译。使用上游 rust-toolchain.toml 和 Cargo.lock，不需要本机安装 Rust。发布作业单独取得写权限，不执行下载的程序。失败时从 Actions 查看对应步骤，不会覆盖此前发布。Windows 构建可能消耗 GitHub Actions 额度。
 

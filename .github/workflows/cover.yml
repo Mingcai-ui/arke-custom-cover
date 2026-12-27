@@ -1,6 +1,8 @@
 name: Arke custom covers
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '23 1 * * *'
 permissions:
   contents: read
 concurrency:
@@ -42,12 +44,17 @@ jobs:
         env:
           BUILD_KEY: ${{ needs.check.outputs.key }}
         run: ./scripts/prepare-source.ps1 -SourceDir "$PWD/upstream" -Key $env:BUILD_KEY
-      - name: Test cover records and compile x64
+      - name: Fetch locked Windows dependencies
+        working-directory: upstream
+        run: cargo fetch --locked --target x86_64-pc-windows-msvc
+      - name: Test custom cover records
+        working-directory: upstream
+        run: cargo test --locked -p arke-core --test covers
+      - name: Compile Windows x64 release
         working-directory: upstream
         shell: pwsh
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
-          cargo test --locked -p arke-core --test covers
           cargo build --locked --release -p arke-app --bin arke --target x86_64-pc-windows-msvc
           New-Item -ItemType Directory ../out | Out-Null
           Copy-Item target/x86_64-pc-windows-msvc/release/arke.exe ../out/arke.exe
