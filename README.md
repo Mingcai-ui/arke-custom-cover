@@ -24,3 +24,9 @@ Windows 作业只读仓库，按确切提交检出源码。先对干净工作树
 - 若补丁与上游冲突，请在独立源码副本里适配并重新导出 patches/custom-cover.patch。提交前核对补丁内容，不能跳过失败的文件。
 - 本地测试使用 PowerShell 7 运行 `pwsh -NoProfile -File tests/integration.ps1`。可附加 `-PatchedCheckout` 指向已应用并暂存补丁的独立测试仓库，以检查重复应用保护。
 - 需要暂停时，在 Actions 中选择此工作流并使用 Disable workflow。此前的私有发布可继续下载。
+
+## 验收记录
+
+- 上游 v0.15.1 和封面补丁已在独立副本上验证。原始补丁包含两处测试调整和本地验证说明，未公开发布。首次构建使用 Git 直接应用，后续脚本在同一上游生成相同 Git 树。
+- 运行 `pwsh -NoProfile -File tests/check-upstream.tests.ps1` 可检查版本解析和失败处理。测试使用本机模拟响应。
+- 补丁基线回归需要原始本地 Git 导入历史（27d0d36 和 eab7c64），环境变量 ARKE_SOURCE_REPO 可指定路径。测试依赖 H 盘和 Pester 3，使用 `Invoke-Pester -Script .\tests\apply-cover.tests.ps1`。云端构建无需该导入历史。
