@@ -5,7 +5,7 @@ $root = Split-Path $PSScriptRoot
 $hash = (Get-FileHash "$root/patches/custom-cover.patch").Hash.ToLowerInvariant()
 $sha = 'a' * 40
 $key = "$sha-$hash"
-function Test-Decision([string]$Response, [string]$Expected) {
+function Test-Decision([string]$Response, [string]$Expected, [int]$Next = 1) {
     function gh {
         if ($args[1] -like 'repos/*/releases?per_page=*') { return $Response }
         if ($args[1] -eq 'repos/Koimsurai/Arke/releases/latest') { return 'v1' }
@@ -19,6 +19,7 @@ function Test-Decision([string]$Response, [string]$Expected) {
         @{sha=$sha;tag='v0.15.1';key=$key;shouldBuild=($previous -ne $key)} | ConvertTo-Json -Compress
     }
     $results = & "$root/scripts/resolve-build.ps1"
+    if ("version=0.15.1-cover.$Next" -notin $results) { throw "Bad revision $results" }
     if ("build=$Expected" -notin $results -or "key=$key" -notin $results) { throw "Bad decision $results" }
 }
 & {
@@ -27,13 +28,17 @@ function Test-Decision([string]$Response, [string]$Expected) {
     Test-Decision (ConvertTo-Json -InputObject @($release) -Depth 5) false
     $release.tag_name = 'v0.15.1-cover.1'
     $release.body = "Build-Key: $key"
-    Test-Decision (ConvertTo-Json -InputObject @($release) -Depth 5) false
+    Test-Decision (ConvertTo-Json -InputObject @($release) -Depth 5) false 2
     $release.draft = $true
-    Test-Decision (ConvertTo-Json -InputObject @($release) -Depth 5) true
+    Test-Decision (ConvertTo-Json -InputObject @($release) -Depth 5) true 2
     $release.draft = $false
     $release.assets = @(@{name='arke.exe'})
-    Test-Decision (ConvertTo-Json -InputObject @($release) -Depth 5) true
-    Write-Host 'PASS first run, skip, draft and missing checksum'
+    Test-Decision (ConvertTo-Json -InputObject @($release) -Depth 5) true 2
+    $release.tag_name = 'v0.15.1-cover.9'
+    Test-Decision (ConvertTo-Json -InputObject @($release) -Depth 5) true 10
+    $release.tag_name = 'v0.15.0-cover.9'
+    Test-Decision (ConvertTo-Json -InputObject @($release) -Depth 5) true 1
+    Write-Host 'PASS legacy release, named release, drafts, incomplete assets, revision and upstream rollover'
 }
 if ($PatchedCheckout) {
     $head = git -C $PatchedCheckout rev-parse HEAD
