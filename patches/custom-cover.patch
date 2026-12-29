@@ -502,10 +502,10 @@ index 00000000..63995d2f
 +}
 diff --git a/crates/app/src/covers/dialog.rs b/crates/app/src/covers/dialog.rs
 new file mode 100644
-index 00000000..fa9338d7
+index 00000000..b520710e
 --- /dev/null
 +++ b/crates/app/src/covers/dialog.rs
-@@ -0,0 +1,509 @@
+@@ -0,0 +1,507 @@
 +// Copyright (C) 2026 Koimsurai
 +// SPDX-License-Identifier: AGPL-3.0-only
 +// Additional terms under section 7 of the license: see NOTICE.
@@ -529,8 +529,6 @@ index 00000000..fa9338d7
 +    MouseButton, MouseDownEvent, MouseMoveEvent, MouseUpEvent, ObjectFit, Pixels, Task, WeakEntity,
 +    Window, actions, anchored, canvas, deferred, div, img, point, prelude::*, px, size,
 +};
-+use rust_i18n::t;
-+
 +use super::CoverStore;
 +use crate::components::{Button, Dialog, DialogButtons, DialogWidth};
 +use crate::explorer::{AppEvent, Explorer};
