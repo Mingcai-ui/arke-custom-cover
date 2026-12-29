@@ -1,6 +1,6 @@
 diff --git a/.changeset/custom-video-covers.md b/.changeset/custom-video-covers.md
 new file mode 100644
-index 0000000000000000000000000000000000000000..ed7cf2ed0bb767470198aa55c7a71c3af1c99134
+index 00000000..ed7cf2ed
 --- /dev/null
 +++ b/.changeset/custom-video-covers.md
 @@ -0,0 +1,12 @@
@@ -18,7 +18,7 @@ index 0000000000000000000000000000000000000000..ed7cf2ed0bb767470198aa55c7a71c3a
 +视频可以选择任意画面作为自定义封面
 diff --git a/crates/app/locales/covers.yml b/crates/app/locales/covers.yml
 new file mode 100644
-index 0000000000000000000000000000000000000000..01632489336faec23ca2b0fe1d11623cfd73c3ff
+index 00000000..01632489
 --- /dev/null
 +++ b/crates/app/locales/covers.yml
 @@ -0,0 +1,135 @@
@@ -158,10 +158,10 @@ index 0000000000000000000000000000000000000000..01632489336faec23ca2b0fe1d11623c
 +  sk: Nastaviť ako obal
 +  cs: Nastavit jako obal
 diff --git a/crates/app/locales/menus.yml b/crates/app/locales/menus.yml
-index b5a7bbcb214abede3c763b5ffb411706b4329c06..9eddf03c0effaecb461bb84b841b9a1411396116 100644
+index 1de0de7d..9e0c301c 100644
 --- a/crates/app/locales/menus.yml
 +++ b/crates/app/locales/menus.yml
-@@ -3696,6 +3696,42 @@ access.set_bg:
+@@ -3678,6 +3678,42 @@ access.set_bg:
    uk: Ф
    sk: "N"
    cs: "N"
@@ -206,7 +206,7 @@ index b5a7bbcb214abede3c763b5ffb411706b4329c06..9eddf03c0effaecb461bb84b841b9a14
    zh-TW: "S"
 diff --git a/crates/app/src/covers.rs b/crates/app/src/covers.rs
 new file mode 100644
-index 0000000000000000000000000000000000000000..63995d2f1d867327713db7a2910fd1fdfe8f844b
+index 00000000..63995d2f
 --- /dev/null
 +++ b/crates/app/src/covers.rs
 @@ -0,0 +1,290 @@
@@ -502,7 +502,7 @@ index 0000000000000000000000000000000000000000..63995d2f1d867327713db7a2910fd1fd
 +}
 diff --git a/crates/app/src/covers/dialog.rs b/crates/app/src/covers/dialog.rs
 new file mode 100644
-index 0000000000000000000000000000000000000000..fa9338d77475e2565edc8cd89112c8dcf1e9aab3
+index 00000000..fa9338d7
 --- /dev/null
 +++ b/crates/app/src/covers/dialog.rs
 @@ -0,0 +1,509 @@
@@ -1017,7 +1017,7 @@ index 0000000000000000000000000000000000000000..fa9338d77475e2565edc8cd89112c8dc
 +}
 diff --git a/crates/app/src/covers/journal.rs b/crates/app/src/covers/journal.rs
 new file mode 100644
-index 0000000000000000000000000000000000000000..bee8e2a0faefe5c91540f44da25d419d981c97cb
+index 00000000..bee8e2a0
 --- /dev/null
 +++ b/crates/app/src/covers/journal.rs
 @@ -0,0 +1,207 @@
@@ -1229,10 +1229,10 @@ index 0000000000000000000000000000000000000000..bee8e2a0faefe5c91540f44da25d419d
 +    }
 +}
 diff --git a/crates/app/src/explorer.rs b/crates/app/src/explorer.rs
-index 0db59561dee7850cc7b4ed4dc132b179f69f92bb..578dbf2e2a22c176653ca8940d26a6be8f842f75 100644
+index c1439463..a2850e9c 100644
 --- a/crates/app/src/explorer.rs
 +++ b/crates/app/src/explorer.rs
-@@ -436,6 +436,7 @@ pub(crate) fn bind_keys(cx: &mut App) {
+@@ -359,6 +359,7 @@ pub(crate) fn bind_keys(cx: &mut App) {
      confirm::bind_keys(cx);
      tagging::bind_keys(cx);
      conflict_dialog::bind_keys(cx);
@@ -1240,7 +1240,7 @@ index 0db59561dee7850cc7b4ed4dc132b179f69f92bb..578dbf2e2a22c176653ca8940d26a6be
      menu::bind_keys(cx);
  }
  
-@@ -648,6 +649,18 @@ pub(crate) enum AppEvent {
+@@ -583,6 +584,18 @@ pub(crate) enum AppEvent {
          generation: u64,
          details: arke_core::media_info::MediaDetails,
      },
@@ -1259,7 +1259,7 @@ index 0db59561dee7850cc7b4ed4dc132b179f69f92bb..578dbf2e2a22c176653ca8940d26a6be
      /// A previewed program's or library's version.
      PreviewProgram {
          generation: u64,
-@@ -1142,7 +1155,7 @@ impl RowFold {
+@@ -1084,7 +1097,7 @@ impl RowFold {
  
  pub(crate) struct Explorer {
      pub(crate) services: Services,
@@ -1268,7 +1268,7 @@ index 0db59561dee7850cc7b4ed4dc132b179f69f92bb..578dbf2e2a22c176653ca8940d26a6be
      dir_service: DirService,
      /// The search below this folder or across the PC (`search.rs` keeps it).
      pub(crate) search: search::Search,
-@@ -1198,7 +1211,7 @@ pub(crate) struct Explorer {
+@@ -1140,7 +1153,7 @@ pub(crate) struct Explorer {
      /// re-sort the list under it: each re-sort scrolls it back into view (#161).
      arrival_focus: Option<Arc<str>>,
      scroll: UniformListScrollHandle,
@@ -1277,7 +1277,7 @@ index 0db59561dee7850cc7b4ed4dc132b179f69f92bb..578dbf2e2a22c176653ca8940d26a6be
      /// The path bar: its text box, folder menus and autocomplete (`path_bar.rs` keeps it).
      path_bar: path_bar::PathBar,
      /// Marquee selection in progress.
-@@ -1331,6 +1344,8 @@ pub(crate) struct Explorer {
+@@ -1272,6 +1285,8 @@ pub(crate) struct Explorer {
      /// The preview pane and Quick Look: the item they show, its reads, scrolling, zoom and video
      /// (an entity of its own, `preview/pane.rs`, which redraws on its own when a read lands).
      pub(crate) preview: Entity<preview::PreviewPane>,
@@ -1286,7 +1286,7 @@ index 0db59561dee7850cc7b4ed4dc132b179f69f92bb..578dbf2e2a22c176653ca8940d26a6be
      /// The preview pane's edge, which this pane drags (`preview.rs` keeps it).
      preview_edge: preview::PaneEdge,
      /// Cloud sync states of the current folder (`explorer/cloud.rs`).
-@@ -1634,7 +1649,8 @@ impl Explorer {
+@@ -1574,7 +1589,8 @@ impl Explorer {
                  | Stores::PREFS
                  | Stores::SIZES
                  | Stores::DRIVES
@@ -1296,7 +1296,7 @@ index 0db59561dee7850cc7b4ed4dc132b179f69f92bb..578dbf2e2a22c176653ca8940d26a6be
              cx,
          ));
  
-@@ -1744,6 +1760,7 @@ impl Explorer {
+@@ -1678,6 +1694,7 @@ impl Explorer {
              #[cfg(test)]
              renders: 0,
              confirm_dialog: confirm::ConfirmDialog::new(),
@@ -1305,10 +1305,10 @@ index 0db59561dee7850cc7b4ed4dc132b179f69f92bb..578dbf2e2a22c176653ca8940d26a6be
              redirect_ask: None,
              admin_ask: None,
 diff --git a/crates/app/src/explorer/events.rs b/crates/app/src/explorer/events.rs
-index 8c64e0d67fbb3e894f367d7646229bba272b0b69..9abc24f681297bc36b482d5a322f587c1d81e5dc 100644
+index ffeeed70..54cfd588 100644
 --- a/crates/app/src/explorer/events.rs
 +++ b/crates/app/src/explorer/events.rs
-@@ -278,6 +278,18 @@ impl Explorer {
+@@ -284,6 +284,18 @@ impl Explorer {
              }
              AppEvent::ArchiveJobDropped(job) => self.handle_archive_job_dropped(job, cx),
              AppEvent::ArchiveUnlocked => self.handle_archive_unlocked(cx),
@@ -1328,7 +1328,7 @@ index 8c64e0d67fbb3e894f367d7646229bba272b0b69..9abc24f681297bc36b482d5a322f587c
              | AppEvent::PreviewUnpacked { .. }
              | AppEvent::PanePdfPage(_)
 diff --git a/crates/app/src/explorer/menu.rs b/crates/app/src/explorer/menu.rs
-index d3c968ab83b1045e0152fab142bcee1878338703..b9c14b65050f53404a8a2cec66367c2eb08c7a1f 100644
+index 1ffca4cc..8c95e9e2 100644
 --- a/crates/app/src/explorer/menu.rs
 +++ b/crates/app/src/explorer/menu.rs
 @@ -235,6 +235,10 @@ pub(crate) enum MenuCommand {
@@ -1342,29 +1342,20 @@ index d3c968ab83b1045e0152fab142bcee1878338703..b9c14b65050f53404a8a2cec66367c2e
      /// Import this `.json` as an Arke settings backup.
      ImportSettings,
      /// Path bar: copy the address as plain text, without quotes.
-@@ -409,7 +413,7 @@ pub(crate) const fn glyph_for(command: MenuCommand) -> Option<Icon> {
-         C::Properties => Icon::Info,
-         C::OpenWith(_) | C::OpenWithType(_) | C::ChooseApp => Icon::OpenWith,
-         C::ImportSettings => Icon::Settings,
--        C::SetBackground => Icon::Image,
-+        C::SetBackground | C::SetVideoCover | C::ResetVideoCover => Icon::Image,
-         C::KeepOnDevice => Icon::Drive,
-         C::OpenAsFolder | C::OpenFileLocation | C::OpenHitLocation | C::GoToLinkTarget => {
-             Icon::Folder
 diff --git a/crates/app/src/explorer/menu/access.rs b/crates/app/src/explorer/menu/access.rs
-index b7120634721d22334fbff997eec83fcf138b523e..b636afdba29d6a42211a40c3bd97099af34a98f6 100644
+index bc421bf4..e3d778c7 100644
 --- a/crates/app/src/explorer/menu/access.rs
 +++ b/crates/app/src/explorer/menu/access.rs
-@@ -440,6 +440,7 @@ mod access_tests {
+@@ -439,6 +439,7 @@ mod access_tests {
+          fav_add=sidebar.add_favorite fav_remove=sidebar.remove_favorite \
           fav_file_add=sidebar.add_favorite fav_file_remove=sidebar.remove_favorite \
-          terminal=menu.open_terminal extract_to=menu.extract_to extract_each=menu.extract_each \
-          extract_here=menu.extract_here set_bg=menu.set_background \
+          extract_each=menu.extract_each choose_app=menu.open_with_menu \
 +         set_cover=menu.set_video_cover reset_cover=menu.reset_video_cover \
-          import=menu.import_settings compress=menu.compress move_new=menu.move_to_new_folder \
-          new_window=menu.open_new_window link=menu.go_to_link_target \
-          file_location=menu.open_file_location choose_app=menu.open_with_menu \
+          choose_other=menu.choose_another_app \
+          tags=tag.list tags_off=tag.turn_off tags_on=tag.turn_on more=menu.more_options \
+          copy_item=menu.copy undo_op=menu.undo_op redo_op=menu.redo_op \
 diff --git a/crates/app/src/explorer/menu/build.rs b/crates/app/src/explorer/menu/build.rs
-index e1824d631e555f45e1ecdb625d5c53e27fa3f7b4..a2288724f5e068b5f894aa4a857a7acfe9011354 100644
+index 595adfbf..2e3f090b 100644
 --- a/crates/app/src/explorer/menu/build.rs
 +++ b/crates/app/src/explorer/menu/build.rs
 @@ -9,6 +9,7 @@ use std::path::PathBuf;
@@ -1375,7 +1366,7 @@ index e1824d631e555f45e1ecdb625d5c53e27fa3f7b4..a2288724f5e068b5f894aa4a857a7acf
  use arke_core::path::shown_name;
  use arke_remote::mtp::Access;
  use gpui::{App, Context, MouseDownEvent, Pixels, Point, Window, point};
-@@ -917,6 +918,27 @@ impl Explorer {
+@@ -921,6 +922,27 @@ impl Explorer {
                  C::SetBackground,
              ));
          }
@@ -1403,7 +1394,7 @@ index e1824d631e555f45e1ecdb625d5c53e27fa3f7b4..a2288724f5e068b5f894aa4a857a7acf
          // Settings backup. Whether it's really an Arke backup is checked in the background on
          // import.
          if single && !*is_dir && name.to_lowercase().ends_with(".json") {
-@@ -1154,6 +1176,23 @@ impl Explorer {
+@@ -1158,6 +1180,23 @@ impl Explorer {
          self.show_menu(menu, window, cx);
      }
  
@@ -1427,20 +1418,11 @@ index e1824d631e555f45e1ecdb625d5c53e27fa3f7b4..a2288724f5e068b5f894aa4a857a7acf
      /// Whether the menu target `path` is a symlink or junction (from the listing, no I/O).
      fn target_is_link(&self, path: &std::path::Path) -> bool {
          if self.search.mode {
-@@ -1501,6 +1540,8 @@ const fn local_only(command: &MenuCommand) -> bool {
-             | C::ExtractToPeer
-             | C::CompressToPeer
-             | C::SetBackground
-+            | C::SetVideoCover
-+            | C::ResetVideoCover
-             | C::ImportSettings
-             | C::RevealInExplorer
-             | C::OpenInNewWindow
 diff --git a/crates/app/src/explorer/menu/commands.rs b/crates/app/src/explorer/menu/commands.rs
-index 8b05bac22852ee7fca0df1465df0020602824201..39523a06e440059a1a5163d7dcabffb7c2ecb704 100644
+index 41871837..4afc678e 100644
 --- a/crates/app/src/explorer/menu/commands.rs
 +++ b/crates/app/src/explorer/menu/commands.rs
-@@ -401,6 +401,16 @@ impl Explorer {
+@@ -411,6 +411,16 @@ impl Explorer {
                      });
                  }
              }
@@ -1458,10 +1440,10 @@ index 8b05bac22852ee7fca0df1465df0020602824201..39523a06e440059a1a5163d7dcabffb7
              C::Custom(key) => self.run_custom(key, &targets, cx),
              // Disabled rows like "Loading..."; never executed.
 diff --git a/crates/app/src/explorer/preview.rs b/crates/app/src/explorer/preview.rs
-index 6a6bed10490eafd1a1fab42d042d44d75c64e157..110ac59b3c9cfc58172a41eee822e1a4fae564ac 100644
+index ef912867..e8e5ef43 100644
 --- a/crates/app/src/explorer/preview.rs
 +++ b/crates/app/src/explorer/preview.rs
-@@ -484,6 +484,7 @@ impl Explorer {
+@@ -485,6 +485,7 @@ impl Explorer {
                  .map(|ghost| ghost.id("quick-look-leave")),
              screen: self.measured.screen,
              width: self.preview_w(),
@@ -1470,10 +1452,10 @@ index 6a6bed10490eafd1a1fab42d042d44d75c64e157..110ac59b3c9cfc58172a41eee822e1a4
              search_mode: self.search.mode,
              show_hidden: self.display.show_hidden,
 diff --git a/crates/app/src/explorer/preview/load.rs b/crates/app/src/explorer/preview/load.rs
-index ff01d9738b6a8cc55ae9607fd10bc042cb7610fe..59b1c6adf1658fbd3ad8b6dabed7feb6050c348b 100644
+index 01297528..eca9cc90 100644
 --- a/crates/app/src/explorer/preview/load.rs
 +++ b/crates/app/src/explorer/preview/load.rs
-@@ -523,7 +523,10 @@ static NO_SIZE_LOGGED: arke_core::once::Seen = arke_core::once::Seen::new();
+@@ -509,7 +509,10 @@ static NO_SIZE_LOGGED: arke_core::once::Seen = arke_core::once::Seen::new();
  /// can't be read has no size to give, and no preview; another picture then keeps the size of
  /// the one Windows made.
  fn shell_picture(fs: &dyn Fs, shell: &dyn Shell, path: &Path, entry: &Entry) -> PreviewData {
@@ -1485,7 +1467,7 @@ index ff01d9738b6a8cc55ae9607fd10bc042cb7610fe..59b1c6adf1658fbd3ad8b6dabed7feb6
          return PreviewData::Nothing;
      };
      let jxl = arke_core::filetype::is_jxl_extension(entry.extension());
-@@ -837,11 +840,12 @@ pub(super) fn load(
+@@ -816,11 +819,12 @@ pub(super) fn load(
          // A frame, or an audio file's cover art, as in the icons view (made by Windows in the
          // thumbnail host). The picture's size is not the file's, so no dimensions are shown for
          // it ([`shows_pixel_size`]).
@@ -1504,10 +1486,10 @@ index ff01d9738b6a8cc55ae9607fd10bc042cb7610fe..59b1c6adf1658fbd3ad8b6dabed7feb6
          _ => PreviewData::Nothing,
      }
 diff --git a/crates/app/src/explorer/preview/pane.rs b/crates/app/src/explorer/preview/pane.rs
-index aa371901589ad3a805753a684de279baff9ff8e4..501578590576b6f16f79b3fd5621d49525f3c37c 100644
+index c6e6f234..e440a8a9 100644
 --- a/crates/app/src/explorer/preview/pane.rs
 +++ b/crates/app/src/explorer/preview/pane.rs
-@@ -51,6 +51,8 @@ pub(crate) struct PreviewProps {
+@@ -50,6 +50,8 @@ pub(crate) struct PreviewProps {
      pub(crate) look_leaving: Option<gpui::ElementId>,
      /// The window's size and scale factor.
      pub(crate) screen: (gpui::Size<Pixels>, f32),
@@ -1516,7 +1498,7 @@ index aa371901589ad3a805753a684de279baff9ff8e4..501578590576b6f16f79b3fd5621d495
      /// Width of the side preview drawn into: the pane's own, or a split tab's shared one.
      pub(crate) width: Pixels,
      /// The side preview is the pane's own, with a line along its left edge (a split tab's shared
-@@ -187,7 +189,9 @@ impl PreviewPane {
+@@ -186,7 +188,9 @@ impl PreviewPane {
              dates: std::cell::RefCell::default(),
              look_first: std::cell::RefCell::default(),
              _redraw: crate::redraw::follow(
@@ -1527,7 +1509,7 @@ index aa371901589ad3a805753a684de279baff9ff8e4..501578590576b6f16f79b3fd5621d495
                  cx,
              ),
          }
-@@ -202,14 +206,21 @@ impl PreviewPane {
+@@ -201,14 +205,21 @@ impl PreviewPane {
          if self.props != props {
              let hides = |p: &PreviewProps| (p.show_hidden, p.hidden_rules);
              let hiding_changed = hides(&self.props) != hides(&props);
@@ -1557,10 +1539,10 @@ index aa371901589ad3a805753a684de279baff9ff8e4..501578590576b6f16f79b3fd5621d495
              }
              cx.notify();
 diff --git a/crates/app/src/explorer/view.rs b/crates/app/src/explorer/view.rs
-index ac0d9b615a736bbf31de84b076aea1718d54ae9e..e9258efe28becb18d9da757a699e8fddceeef39a 100644
+index efa9b36d..60226316 100644
 --- a/crates/app/src/explorer/view.rs
 +++ b/crates/app/src/explorer/view.rs
-@@ -207,6 +207,7 @@ impl Explorer {
+@@ -206,6 +206,7 @@ impl Explorer {
              self.render_context_menu(cx),
              self.preview
                  .update(cx, |p, cx| p.render_quick_look(window, cx)),
@@ -1568,7 +1550,7 @@ index ac0d9b615a736bbf31de84b076aea1718d54ae9e..e9258efe28becb18d9da757a699e8fdd
              self.render_confirm(window, cx),
              self.render_conflicts(window, cx),
          ]
-@@ -404,7 +405,7 @@ impl Explorer {
+@@ -407,7 +408,7 @@ impl Explorer {
          run: fn(&mut Self, &A, &mut Window, &mut Context<Self>),
      ) -> impl Fn(&mut Self, &A, &mut Window, &mut Context<Self>) + 'static {
          move |this, action, window, cx| {
@@ -1578,10 +1560,10 @@ index ac0d9b615a736bbf31de84b076aea1718d54ae9e..e9258efe28becb18d9da757a699e8fdd
              }
          }
 diff --git a/crates/app/src/lib.rs b/crates/app/src/lib.rs
-index 5983365d02bda5620ddc84f27535ccc3de0f500e..acbf014f102c2201d7baf320c7be82797ccd71d2 100644
+index b6920943..a02133b9 100644
 --- a/crates/app/src/lib.rs
 +++ b/crates/app/src/lib.rs
-@@ -91,6 +91,7 @@ mod cli;
+@@ -96,6 +96,7 @@ mod cli;
  )]
  mod cloud_places;
  mod commands;
@@ -1589,7 +1571,7 @@ index 5983365d02bda5620ddc84f27535ccc3de0f500e..acbf014f102c2201d7baf320c7be8279
  mod crashlog;
  mod custom_commands;
  #[cfg(feature = "demo-devices")]
-@@ -681,9 +682,11 @@ fn app_main(mut args: Args) {
+@@ -690,9 +691,11 @@ fn app_main(mut args: Args) {
          // What is tagged, next to the settings file; benchmarks keep it in memory only
          if bench.is_some() {
              tags::TagStore::init(None, None, cx);
@@ -1602,10 +1584,10 @@ index 5983365d02bda5620ddc84f27535ccc3de0f500e..acbf014f102c2201d7baf320c7be8279
          // The integration API (`api.rs`): `WM_COPYDATA` to any window, and the resident pipe.
          let api_queue = start_api(cx, &services);
 diff --git a/crates/app/src/media.rs b/crates/app/src/media.rs
-index 7ae966d7ae2b9e75b84eb129fe13ee38c3b2be6a..5c50fd16d686c579927dbede0fb78e797ab85f6f 100644
+index b7c86b90..c794d60e 100644
 --- a/crates/app/src/media.rs
 +++ b/crates/app/src/media.rs
-@@ -222,6 +222,8 @@ pub(crate) struct MediaKey {
+@@ -223,6 +223,8 @@ pub(crate) struct MediaKey {
      /// Longest side to decode a thumbnail at. For system icons the physical size they are drawn at
      /// (see [`icon_source_px`]), or 0 for the fixed [`SYSTEM_ICON_SIZE`].
      px: u32,
@@ -1614,7 +1596,7 @@ index 7ae966d7ae2b9e75b84eb129fe13ee38c3b2be6a..5c50fd16d686c579927dbede0fb78e79
  }
  
  /// The version (modified time and size) each file's own icon was last read at, by a hash of its
-@@ -610,6 +612,7 @@ impl MediaKey {
+@@ -613,6 +615,7 @@ impl MediaKey {
                  size: entry.size,
                  kind: MediaKind::Thumbnail,
                  px,
@@ -1622,7 +1604,7 @@ index 7ae966d7ae2b9e75b84eb129fe13ee38c3b2be6a..5c50fd16d686c579927dbede0fb78e79
              });
          }
          // A type the theme has no icon for but Windows has a thumbnail provider for (a macro
-@@ -628,6 +631,7 @@ impl MediaKey {
+@@ -631,6 +634,7 @@ impl MediaKey {
                  size: entry.size,
                  kind: MediaKind::Video,
                  px,
@@ -1630,7 +1612,7 @@ index 7ae966d7ae2b9e75b84eb129fe13ee38c3b2be6a..5c50fd16d686c579927dbede0fb78e79
              });
          }
          if wants_type_icon(entry) && !entry.is_cloud_placeholder() && OWN_ICON.of(entry.extension())
-@@ -640,6 +644,7 @@ impl MediaKey {
+@@ -643,6 +647,7 @@ impl MediaKey {
                  size: entry.size,
                  kind: MediaKind::SystemIcon,
                  px: 0,
@@ -1638,7 +1620,7 @@ index 7ae966d7ae2b9e75b84eb129fe13ee38c3b2be6a..5c50fd16d686c579927dbede0fb78e79
              });
          }
          if let Some(key) = Self::type_icon(entry) {
-@@ -674,12 +679,16 @@ impl MediaKey {
+@@ -677,12 +682,16 @@ impl MediaKey {
                  thumbnail_px.filter(|_| can_thumbnail(entry))?,
              )
          };
@@ -1655,7 +1637,7 @@ index 7ae966d7ae2b9e75b84eb129fe13ee38c3b2be6a..5c50fd16d686c579927dbede0fb78e79
          })
      }
  
-@@ -699,6 +708,7 @@ impl MediaKey {
+@@ -702,6 +711,7 @@ impl MediaKey {
                      size: entry.size,
                      kind: MediaKind::Device,
                      px: DEVICE_PX,
@@ -1663,7 +1645,7 @@ index 7ae966d7ae2b9e75b84eb129fe13ee38c3b2be6a..5c50fd16d686c579927dbede0fb78e79
                  });
              }
          }
-@@ -718,6 +728,7 @@ impl MediaKey {
+@@ -721,6 +731,7 @@ impl MediaKey {
                  size: 0,
                  kind: MediaKind::FolderIcon,
                  px: 0,
@@ -1671,7 +1653,7 @@ index 7ae966d7ae2b9e75b84eb129fe13ee38c3b2be6a..5c50fd16d686c579927dbede0fb78e79
              })
      }
  
-@@ -748,6 +759,7 @@ impl MediaKey {
+@@ -751,6 +762,7 @@ impl MediaKey {
              size: 0,
              kind: MediaKind::FolderPictures,
              px,
@@ -1679,7 +1661,7 @@ index 7ae966d7ae2b9e75b84eb129fe13ee38c3b2be6a..5c50fd16d686c579927dbede0fb78e79
          })
      }
  
-@@ -760,6 +772,7 @@ impl MediaKey {
+@@ -763,6 +775,7 @@ impl MediaKey {
              size: 0,
              kind: MediaKind::FolderIcon,
              px,
@@ -1687,7 +1669,7 @@ index 7ae966d7ae2b9e75b84eb129fe13ee38c3b2be6a..5c50fd16d686c579927dbede0fb78e79
          }
      }
  
-@@ -774,6 +787,7 @@ impl MediaKey {
+@@ -777,6 +790,7 @@ impl MediaKey {
              size: 0,
              kind: MediaKind::SystemIcon,
              px,
@@ -1695,7 +1677,7 @@ index 7ae966d7ae2b9e75b84eb129fe13ee38c3b2be6a..5c50fd16d686c579927dbede0fb78e79
          })
      }
  
-@@ -786,6 +800,7 @@ impl MediaKey {
+@@ -789,6 +803,7 @@ impl MediaKey {
              size: 0,
              kind: MediaKind::Chosen,
              px,
@@ -1703,7 +1685,7 @@ index 7ae966d7ae2b9e75b84eb129fe13ee38c3b2be6a..5c50fd16d686c579927dbede0fb78e79
          }
      }
  
-@@ -806,6 +821,7 @@ impl MediaKey {
+@@ -809,6 +824,7 @@ impl MediaKey {
              size: 0,
              kind,
              px,
@@ -1711,7 +1693,7 @@ index 7ae966d7ae2b9e75b84eb129fe13ee38c3b2be6a..5c50fd16d686c579927dbede0fb78e79
          }
      }
  
-@@ -900,6 +916,7 @@ impl MediaKey {
+@@ -903,6 +919,7 @@ impl MediaKey {
                  _ => self.size,
              },
              px: self.px,
@@ -1719,7 +1701,7 @@ index 7ae966d7ae2b9e75b84eb129fe13ee38c3b2be6a..5c50fd16d686c579927dbede0fb78e79
          }
      }
  }
-@@ -1198,12 +1215,15 @@ fn folder_pictures(
+@@ -1201,12 +1218,15 @@ fn folder_pictures(
                  MediaKind::Thumbnail
              },
              px,
@@ -1736,7 +1718,7 @@ index 7ae966d7ae2b9e75b84eb129fe13ee38c3b2be6a..5c50fd16d686c579927dbede0fb78e79
                      Ok(frame) => frame,
                      Err(e) => {
                          log::info!("folder picture: none of {}: {e}", path.display());
-@@ -1565,12 +1585,14 @@ fn video_loader(
+@@ -1567,12 +1587,14 @@ fn video_loader(
                  let turn = turns.turn(&key.path);
                  #[cfg(not(windows))]
                  let _turn = turn.as_ref().map(|turn| turn.lock());
@@ -1757,7 +1739,7 @@ index 7ae966d7ae2b9e75b84eb129fe13ee38c3b2be6a..5c50fd16d686c579927dbede0fb78e79
              });
              if unavailable {
                  let _ = tx.send(MediaEvent::Unavailable(key.clone()));
-@@ -2999,6 +3021,7 @@ mod icon_fit_tests {
+@@ -2998,6 +3020,7 @@ mod icon_fit_tests {
              size: 1,
              kind,
              px: 0,
@@ -1765,7 +1747,7 @@ index 7ae966d7ae2b9e75b84eb129fe13ee38c3b2be6a..5c50fd16d686c579927dbede0fb78e79
          };
          assert_eq!(key(MediaKind::SystemIcon).with_icon_px(20).px, 20);
          assert_eq!(key(MediaKind::Thumbnail).with_icon_px(20).px, 0);
-@@ -3162,6 +3185,7 @@ mod network_lane_tests {
+@@ -3161,6 +3184,7 @@ mod network_lane_tests {
              size: 40 << 20,
              kind,
              px: 256,
@@ -1773,8 +1755,27 @@ index 7ae966d7ae2b9e75b84eb129fe13ee38c3b2be6a..5c50fd16d686c579927dbede0fb78e79
          }
      }
  
+diff --git a/crates/app/src/menu_entries.rs b/crates/app/src/menu_entries.rs
+index 24ebb23c..c70b11f7 100644
+--- a/crates/app/src/menu_entries.rs
++++ b/crates/app/src/menu_entries.rs
+@@ -402,6 +402,14 @@ menu_entries! {
+     // Rows of other menus, of a submenu that goes as one, or with an entry of their own
+     // (`build::command_entry`): what is theirs is in the command.
+     others {
++        C::SetVideoCover => row("set_cover")
++            .label("menu.set_video_cover")
++            .glyph(Icon::Image)
++            .local(),
++        C::ResetVideoCover => row("reset_cover")
++            .label("menu.reset_video_cover")
++            .glyph(Icon::Image)
++            .local(),
+         C::DropMove => plain().glyph(Icon::Cut),
+         C::DropCopy | C::CopyAddress | C::CopyText => plain().glyph(Icon::Copy),
+         C::DropShortcut => plain().glyph(Icon::External),
 diff --git a/crates/app/src/platform/sys.rs b/crates/app/src/platform/sys.rs
-index 0d97c265eac66396f26655e2f79a8b71801d96d8..70727e95ce4df49eb26e37a893c5ef6870c5369c 100644
+index 0d97c265..70727e95 100644
 --- a/crates/app/src/platform/sys.rs
 +++ b/crates/app/src/platform/sys.rs
 @@ -526,3 +526,5 @@ pub(crate) use super::port::sys::{
@@ -1784,10 +1785,10 @@ index 0d97c265eac66396f26655e2f79a8b71801d96d8..70727e95ce4df49eb26e37a893c5ef68
 +#[cfg(all(windows, not(test)))]
 +pub(crate) use super::windows::video_frame::frame as make_video_frame;
 diff --git a/crates/app/src/platform/windows.rs b/crates/app/src/platform/windows.rs
-index 7b5e09fcead4db46f41cddf6ec099ebd02ba540f..54b15de8ecaf16dd88ac0b190166ed3bca72f62c 100644
+index d22752c5..8a833d4c 100644
 --- a/crates/app/src/platform/windows.rs
 +++ b/crates/app/src/platform/windows.rs
-@@ -61,6 +61,8 @@ pub(crate) use arke_platform::windows::{
+@@ -60,6 +60,8 @@ pub(crate) use arke_platform::windows::{
  pub(crate) fn elevation_declined(err: &arke_platform::windows::ElevateError) -> bool {
      err.declined()
  }
@@ -1796,7 +1797,7 @@ index 7b5e09fcead4db46f41cddf6ec099ebd02ba540f..54b15de8ecaf16dd88ac0b190166ed3b
  pub(crate) use arke_platform::windows::{
      app_id, bitlocker, cloud, devnotify, disk_seeks, dragimage, drive_look, e_hook, eject,
      elevation, external_pipe, fast_copy, fast_recycle, fileops, folder_visit, fonts, hotkey, http,
-@@ -2028,6 +2030,17 @@ impl Shell for WinShell {
+@@ -2015,6 +2017,17 @@ impl Shell for WinShell {
              .map_err(|e| ShellError::Host(e.to_string()))
      }
  
@@ -1815,18 +1816,18 @@ index 7b5e09fcead4db46f41cddf6ec099ebd02ba540f..54b15de8ecaf16dd88ac0b190166ed3b
          static LOGGED: arke_core::once::Seen = arke_core::once::Seen::new();
          debug_assert!(!arke_core::fs::is_ui_thread());
 diff --git a/crates/app/src/properties.rs b/crates/app/src/properties.rs
-index 089d2bf7e8210d762947210445c6aa7c3c5ca037..bbcf44adb7e974df1c772d15531182a49e75bfd9 100644
+index 38dacdb0..2e295f83 100644
 --- a/crates/app/src/properties.rs
 +++ b/crates/app/src/properties.rs
-@@ -34,6 +34,7 @@ use gpui::{
- use rust_i18n::t;
+@@ -33,6 +33,7 @@ use gpui::{
+ };
  
  use crate::explorer::{Services, spawn_thread};
 +use crate::redraw::Stores;
  use crate::settings::SettingsStore;
  use crate::shell::{FileDetails, FileOp, Place};
  use crate::text_input::{InputEvent, TextInput};
-@@ -335,7 +336,7 @@ impl Properties {
+@@ -334,7 +335,7 @@ impl Properties {
              }),
          ];
          // Whether the folder is a favorite (its action's label), and the size units.
@@ -1836,7 +1837,7 @@ index 089d2bf7e8210d762947210445c6aa7c3c5ca037..bbcf44adb7e974df1c772d15531182a4
              services,
              index: crate::global_search::GlobalSearch::local_service(cx),
 diff --git a/crates/app/src/properties/read.rs b/crates/app/src/properties/read.rs
-index c72ef18d370f8a9b89bc54c7bf4d7125ca56b979..c4e05adfabfd366f888c5ad74b068bc9f2a4c262 100644
+index c72ef18d..c4e05adf 100644
 --- a/crates/app/src/properties/read.rs
 +++ b/crates/app/src/properties/read.rs
 @@ -155,7 +155,8 @@ fn hero_of(services: &Services, row: &Row) -> (Option<Arc<RenderImage>>, bool, O
@@ -1850,7 +1851,7 @@ index c72ef18d370f8a9b89bc54c7bf4d7125ca56b979..c4e05adfabfd366f888c5ad74b068bc9
          let image = crate::media::to_render_image(frame);
          return (image.clone(), image.is_some(), None);
 diff --git a/crates/app/src/redraw.rs b/crates/app/src/redraw.rs
-index 1b71e3d7609671ce6ba10fc5b1b1d18dae567e34..97df3f234884e71008f06c7af6f7408a262e8312 100644
+index 1b71e3d7..97df3f23 100644
 --- a/crates/app/src/redraw.rs
 +++ b/crates/app/src/redraw.rs
 @@ -69,6 +69,8 @@ impl Stores {
@@ -1874,10 +1875,10 @@ index 1b71e3d7609671ce6ba10fc5b1b1d18dae567e34..97df3f234884e71008f06c7af6f7408a
          let views = crate::folder_views::FolderViewStore::global(cx);
          watch.push(cx.observe(&views, |_, _, cx| cx.notify()));
 diff --git a/crates/app/src/remote_shell.rs b/crates/app/src/remote_shell.rs
-index ac583aa0bdc0b7d4f37e05d89c94d3ac67a33fa1..6d03e36fd796e9537815514531e48b0ca5acc55e 100644
+index 0a16f6ce..22797f16 100644
 --- a/crates/app/src/remote_shell.rs
 +++ b/crates/app/src/remote_shell.rs
-@@ -2160,6 +2160,17 @@ impl Shell for RemoteShell {
+@@ -2185,6 +2185,17 @@ impl Shell for RemoteShell {
          }
          self.inner.video_thumbnail(path, max_side)
      }
@@ -1896,7 +1897,7 @@ index ac583aa0bdc0b7d4f37e05d89c94d3ac67a33fa1..6d03e36fd796e9537815514531e48b0c
          &self,
          path: &Path,
 diff --git a/crates/app/src/shell.rs b/crates/app/src/shell.rs
-index ecda9e8487b072429d81b23a7c4c20fdea0e5c5d..50f9f29d10bc40ee215a7825404a0e343dcd5aa6 100644
+index adf40eeb..22592436 100644
 --- a/crates/app/src/shell.rs
 +++ b/crates/app/src/shell.rs
 @@ -1691,6 +1691,20 @@ pub(crate) trait Shell: Send + Sync + 'static {
@@ -1921,7 +1922,7 @@ index ecda9e8487b072429d81b23a7c4c20fdea0e5c5d..50f9f29d10bc40ee215a7825404a0e34
      /// downloading it: what the system's thumbnail cache holds, or what a sync client known to
      /// make thumbnails from its server (OneDrive) gives, which may say it is still getting one.
 diff --git a/crates/app/src/tags.rs b/crates/app/src/tags.rs
-index b3153ee75b27be1410dfa7910819a3a4cabc0ea0..dd2db0aec8b5ba6c5ee82a03861a25b3d8219af4 100644
+index b3153ee7..dd2db0ae 100644
 --- a/crates/app/src/tags.rs
 +++ b/crates/app/src/tags.rs
 @@ -57,16 +57,25 @@ pub(crate) enum Went {
@@ -1964,10 +1965,10 @@ index b3153ee75b27be1410dfa7910819a3a4cabc0ea0..dd2db0aec8b5ba6c5ee82a03861a25b3
          {
              self.tell(went);
 diff --git a/crates/app/src/tests.rs b/crates/app/src/tests.rs
-index da81e477bd71c7e71bb4e7ad367be98505de47c6..6482dd124e289d5de234fd439de022dcf2a37bb9 100644
+index ff8dc513..9d6179a8 100644
 --- a/crates/app/src/tests.rs
 +++ b/crates/app/src/tests.rs
-@@ -401,6 +401,8 @@ struct FakeShell {
+@@ -404,6 +404,8 @@ struct FakeShell {
      app_icon_types: Mutex<Vec<String>>,
      /// Videos asked for a thumbnail; ones named `broken*` have none.
      video_thumbs: Mutex<Vec<PathBuf>>,
@@ -1976,7 +1977,7 @@ index da81e477bd71c7e71bb4e7ad367be98505de47c6..6482dd124e289d5de234fd439de022dc
      /// Online-only cloud files asked for a thumbnail (#1317); ones named `uncached*` have none.
      pub(crate) cloud_thumbs: Mutex<Vec<PathBuf>>,
      /// Files on a phone whose picture was asked for.
-@@ -2703,6 +2705,20 @@ impl Shell for FakeShell {
+@@ -2733,6 +2735,20 @@ impl Shell for FakeShell {
          )
      }
  
@@ -1998,10 +1999,10 @@ index da81e477bd71c7e71bb4e7ad367be98505de47c6..6482dd124e289d5de234fd439de022dc
          assert!(
              !arke_core::fs::is_ui_thread(),
 diff --git a/crates/app/src/tests/keyboard_reach.rs b/crates/app/src/tests/keyboard_reach.rs
-index 3ad72c8a239b01576e3d1efd8db2585c29c3e930..99b5a5d5772c0785c41bde98c5b739ae0aba3296 100644
+index e58f68a5..14e447a4 100644
 --- a/crates/app/src/tests/keyboard_reach.rs
 +++ b/crates/app/src/tests/keyboard_reach.rs
-@@ -276,7 +276,12 @@ fn fixture(cx: &mut TestAppContext) -> (Entity<Workspace>, &mut VisualTestContex
+@@ -271,7 +271,12 @@ fn fixture(cx: &mut TestAppContext) -> (Entity<Workspace>, &mut VisualTestContex
      fs.insert_dir(r"C:\", vec![dir("w")]);
      fs.insert_dir(
          r"C:\w",
@@ -2015,7 +2016,7 @@ index 3ad72c8a239b01576e3d1efd8db2585c29c3e930..99b5a5d5772c0785c41bde98c5b739ae
      );
      fs.insert_dir(r"C:\w\sub", vec![file("a.txt", 4)]);
      let shell = Arc::new(FakeShell::default());
-@@ -403,6 +408,22 @@ const SURFACES: &[Surface] = &[
+@@ -398,6 +403,22 @@ const SURFACES: &[Surface] = &[
          },
          sources: &["dialog:net-dialog"],
      },
@@ -2038,7 +2039,7 @@ index 3ad72c8a239b01576e3d1efd8db2585c29c3e930..99b5a5d5772c0785c41bde98c5b739ae
      Surface {
          name: "archive password",
          kind: Kind::Dialog,
-@@ -1440,6 +1461,8 @@ keyboard_reach_tests! {
+@@ -1435,6 +1456,8 @@ keyboard_reach_tests! {
      name_conflict_by_keyboard => "name conflict",
      network_drive_by_keyboard => "network drive",
      archive_password_by_keyboard => "archive password",
@@ -2048,10 +2049,10 @@ index 3ad72c8a239b01576e3d1efd8db2585c29c3e930..99b5a5d5772c0785c41bde98c5b739ae
      new_workspace_by_keyboard => "a new workspace",
      workspace_icon_by_keyboard => "a workspace's icon",
 diff --git a/crates/app/src/tests/listing.rs b/crates/app/src/tests/listing.rs
-index 9380bf50a1a1e92cb86c7c1c09854c145ee78544..6921beee59493fbfa96f8f8443dffcf4234260b0 100644
+index 54bec15a..0ff7619f 100644
 --- a/crates/app/src/tests/listing.rs
 +++ b/crates/app/src/tests/listing.rs
-@@ -585,16 +585,18 @@ fn chinese_file_names_sort_without_panic(cx: &mut TestAppContext) {
+@@ -557,16 +557,18 @@ fn chinese_file_names_sort_without_panic(cx: &mut TestAppContext) {
      );
      let (view, cx) = setup(cx, fs, Arc::default(), r"C:\zh");
      wait_until(cx, &view, "load", loaded(r"C:\zh"));
@@ -2081,10 +2082,10 @@ index 9380bf50a1a1e92cb86c7c1c09854c145ee78544..6921beee59493fbfa96f8f8443dffcf4
  
  #[gpui::test]
 diff --git a/crates/app/src/tests/source_checks.rs b/crates/app/src/tests/source_checks.rs
-index 940b5f504aba55db11fae291b385d18594f11385..5906bd4a40873f7f8b3c7a38223453109ad3736c 100644
+index 83875af4..af935cae 100644
 --- a/crates/app/src/tests/source_checks.rs
 +++ b/crates/app/src/tests/source_checks.rs
-@@ -1016,6 +1016,15 @@ const SHARED_STATE: &[(&str, &str)] = &[
+@@ -1087,6 +1087,15 @@ const SHARED_STATE: &[(&str, &str)] = &[
          "crashlog.rs ON_PANIC",
          "what a panic saves before the process ends; never drawn",
      ),
@@ -2100,7 +2101,7 @@ index 940b5f504aba55db11fae291b385d18594f11385..5906bd4a40873f7f8b3c7a3822345310
      (
          "custom_commands.rs KEPT",
          "the texts of keys, each kept once; only added to",
-@@ -1916,6 +1925,10 @@ const NOT_DRAWN: &[(&str, &str)] = &[
+@@ -1989,6 +1998,10 @@ const NOT_DRAWN: &[(&str, &str)] = &[
          "global_search.rs GlobalSearchHandle",
          "holds the GlobalSearch entity, which views follow",
      ),
@@ -2111,7 +2112,7 @@ index 940b5f504aba55db11fae291b385d18594f11385..5906bd4a40873f7f8b3c7a3822345310
      (
          "media.rs GlobalMedia",
          "holds the media store entity, which views observe",
-@@ -2930,7 +2943,12 @@ const KEY_IN_CODE_ALLOWED: &[(&str, &str, &str)] = &[
+@@ -3094,7 +3107,12 @@ const KEY_IN_CODE_ALLOWED: &[(&str, &str, &str)] = &[
  /// (#1778): such a string is exactly a key as the commands spell it ("Ctrl+Shift+N").
  #[test]
  fn code_doesnt_write_keys_the_user_can_change() {
@@ -2125,7 +2126,7 @@ index 940b5f504aba55db11fae291b385d18594f11385..5906bd4a40873f7f8b3c7a3822345310
      let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
      let mut problems = Vec::new();
      for (name, path) in rust_sources(&dir) {
-@@ -2939,9 +2957,8 @@ fn code_doesnt_write_keys_the_user_can_change() {
+@@ -3103,9 +3121,8 @@ fn code_doesnt_write_keys_the_user_can_change() {
          }
          let source = std::fs::read_to_string(&path).unwrap();
          for (no, code, _) in non_test_lines(&source) {
@@ -2138,7 +2139,7 @@ index 940b5f504aba55db11fae291b385d18594f11385..5906bd4a40873f7f8b3c7a3822345310
                          .iter()
                          .any(|(file, key, _)| *file == name && *key == form.as_str())
 diff --git a/crates/app/src/tests/thumbnails.rs b/crates/app/src/tests/thumbnails.rs
-index c80bde16ad617fc6e696fb144a086a0cfc3f7a92..7b438f16063dcd73037857611a7af7333368c221 100644
+index c80bde16..7b438f16 100644
 --- a/crates/app/src/tests/thumbnails.rs
 +++ b/crates/app/src/tests/thumbnails.rs
 @@ -1687,6 +1687,7 @@ fn a_cached_thumbnail_on_a_share_does_not_wait_for_its_turn(cx: &mut TestAppCont
@@ -2194,7 +2195,7 @@ index c80bde16ad617fc6e696fb144a086a0cfc3f7a92..7b438f16063dcd73037857611a7af733
 +    assert_eq!(*shell.video_frame_times.lock(), [12_500]);
 +}
 diff --git a/crates/app/src/thumb_host.rs b/crates/app/src/thumb_host.rs
-index 54fdd8ec7cebd19e5eae56759c4f9748a1b74826..6421f7013bfbc9f85e1802c9c718f417c41c5581 100644
+index 54fdd8ec..6421f701 100644
 --- a/crates/app/src/thumb_host.rs
 +++ b/crates/app/src/thumb_host.rs
 @@ -61,6 +61,8 @@ enum Kind {
@@ -2374,7 +2375,7 @@ index 54fdd8ec7cebd19e5eae56759c4f9748a1b74826..6421f7013bfbc9f85e1802c9c718f417
      }
 diff --git a/crates/core/src/covers.rs b/crates/core/src/covers.rs
 new file mode 100644
-index 0000000000000000000000000000000000000000..a81029531491498ecf2762496ef7003e6d7c6579
+index 00000000..a8102953
 --- /dev/null
 +++ b/crates/core/src/covers.rs
 @@ -0,0 +1,383 @@
@@ -2762,16 +2763,16 @@ index 0000000000000000000000000000000000000000..a81029531491498ecf2762496ef7003e
 +    out
 +}
 diff --git a/crates/core/src/lib.rs b/crates/core/src/lib.rs
-index 7083ceef97f4be6fa6060b5632d1b303ef4aa5b3..543b115671acf95dd041e7999b1e979be45b7634 100644
+index 4c7beb61..4f8a86fe 100644
 --- a/crates/core/src/lib.rs
 +++ b/crates/core/src/lib.rs
-@@ -187,3 +187,4 @@ pub use typeahead::TypeAhead;
+@@ -192,3 +192,4 @@ pub use typeahead::TypeAhead;
  pub use wide::wide;
  #[cfg(windows)]
  pub use winfs::check as listing_check;
 +pub mod covers;
 diff --git a/crates/core/src/photo_meta.rs b/crates/core/src/photo_meta.rs
-index bb6d4158aafc7a6a8c65a15cd3f847c5121208f0..d06da95f279185ce2f1d981c4d2c077085d8232f 100644
+index bb6d4158..d06da95f 100644
 --- a/crates/core/src/photo_meta.rs
 +++ b/crates/core/src/photo_meta.rs
 @@ -93,6 +93,7 @@ pub fn load(
@@ -2783,7 +2784,7 @@ index bb6d4158aafc7a6a8c65a15cd3f847c5121208f0..d06da95f279185ce2f1d981c4d2c0770
      // Only what the file itself says is kept: a size, or that its header isn't one this reads. A
      // read that failed (a file another program holds or an antivirus scan is going over, a share
 diff --git a/crates/core/src/thumb_cache.rs b/crates/core/src/thumb_cache.rs
-index 4e6a03048320228be6d8e166f720c5cfac1a7461..6a9d7502927cfdf286d7d1ed650db45ebd5b6ba3 100644
+index a8791608..451cac25 100644
 --- a/crates/core/src/thumb_cache.rs
 +++ b/crates/core/src/thumb_cache.rs
 @@ -73,6 +73,8 @@ pub struct ThumbKey {
@@ -2807,7 +2808,7 @@ index 4e6a03048320228be6d8e166f720c5cfac1a7461..6a9d7502927cfdf286d7d1ed650db45e
          out
      }
  }
-@@ -1178,9 +1185,22 @@ mod tests {
+@@ -1198,9 +1205,22 @@ mod tests {
              modified: Some(UNIX_EPOCH + Duration::from_secs(1_700_000_000)),
              size: 1234,
              px,
@@ -2832,7 +2833,7 @@ index 4e6a03048320228be6d8e166f720c5cfac1a7461..6a9d7502927cfdf286d7d1ed650db45e
          let mut rgba = Vec::new();
 diff --git a/crates/core/tests/covers.rs b/crates/core/tests/covers.rs
 new file mode 100644
-index 0000000000000000000000000000000000000000..18eeab74df5fefb8a5563c1ed0fddcce792fa92c
+index 00000000..18eeab74
 --- /dev/null
 +++ b/crates/core/tests/covers.rs
 @@ -0,0 +1,120 @@
@@ -2957,7 +2958,7 @@ index 0000000000000000000000000000000000000000..18eeab74df5fefb8a5563c1ed0fddcce
 +    );
 +}
 diff --git a/crates/platform/src/windows.rs b/crates/platform/src/windows.rs
-index eb2746deb4e5a893815f6eb58ea32c90b8ce3202..89c97e37df13b45f36120bcadb17e531c74fef8f 100644
+index f221c66a..5107848c 100644
 --- a/crates/platform/src/windows.rs
 +++ b/crates/platform/src/windows.rs
 @@ -78,6 +78,7 @@ pub mod text;
@@ -2970,7 +2971,7 @@ index eb2746deb4e5a893815f6eb58ea32c90b8ce3202..89c97e37df13b45f36120bcadb17e531
  pub mod virtual_drop;
 diff --git a/crates/platform/src/windows/video_frame.rs b/crates/platform/src/windows/video_frame.rs
 new file mode 100644
-index 0000000000000000000000000000000000000000..6a4d25674da02640812bfbb3901389c89a6c2e08
+index 00000000..6a4d2567
 --- /dev/null
 +++ b/crates/platform/src/windows/video_frame.rs
 @@ -0,0 +1,408 @@
@@ -3384,7 +3385,7 @@ index 0000000000000000000000000000000000000000..6a4d25674da02640812bfbb3901389c8
 +}
 diff --git a/crates/platform/tests/video_frame.rs b/crates/platform/tests/video_frame.rs
 new file mode 100644
-index 0000000000000000000000000000000000000000..3753b89941130c6133592d6ae59819e41b5ea7d6
+index 00000000..3753b899
 --- /dev/null
 +++ b/crates/platform/tests/video_frame.rs
 @@ -0,0 +1,33 @@
@@ -3423,7 +3424,7 @@ index 0000000000000000000000000000000000000000..3753b89941130c6133592d6ae59819e4
 +}
 diff --git a/docs/custom-video-covers.md b/docs/custom-video-covers.md
 new file mode 100644
-index 0000000000000000000000000000000000000000..eb232ab3f67b58c2b657f5e3e7daddcacf493f78
+index 00000000..eb232ab3
 --- /dev/null
 +++ b/docs/custom-video-covers.md
 @@ -0,0 +1,119 @@
@@ -3547,7 +3548,7 @@ index 0000000000000000000000000000000000000000..eb232ab3f67b58c2b657f5e3e7daddca
 +- `crates/app/src/tests/source_checks.rs` 的 `code_doesnt_write_keys_the_user_can_change`：原在 行 × 键格式 的内层循环里每次 `format!("\"{form}\"")` 分配字符串，debug 下单跑约 14 s、全量并发必超 30 s。改为循环外预计算字面量一次，检查逻辑不变，全量中约 10 s。另为新增的 `covers.rs SNAPSHOT`、`covers/dialog.rs NEXT` 补 `SHARED_STATE` 项，为 `covers.rs GlobalCovers` 补 `NOT_DRAWN` 项。
 +- `crates/app/src/tests/keyboard_reach.rs`：fixture 加入虚拟 `c.mp4`；新增 `custom video cover` Surface（`dialog:video-cover`，等待 `covers.save` 按钮启用）和 `video_cover_by_keyboard` 测试（含 changed_settings）。
 diff --git a/docs/system-changes.md b/docs/system-changes.md
-index 205a39f10c7443e0bd3c848555707898376bda69..a4b6e28ba9e6c0c9c77104f8103bd85ae53ede12 100644
+index 205a39f1..a4b6e28b 100644
 --- a/docs/system-changes.md
 +++ b/docs/system-changes.md
 @@ -12,6 +12,10 @@ Nothing unless you ask. This page lists what each choice changes and how it is u
